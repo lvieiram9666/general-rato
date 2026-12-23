@@ -1,0 +1,45 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>General Rato • Central de ofertas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#17372a;font:16px/1.45 system-ui}header{background:#092d20;color:white;padding:24px 0}header>div,main{width:min(1100px,94%);margin:auto}
+header>div,.row{display:flex;align-items:center;flex-wrap:wrap;gap:12px}h1,h2,h3,p{margin:6px 0}h1{font-size:30px}h2{font-size:21px}h3{font-size:17px}small{color:#ffcf39;font-weight:800;letter-spacing:2px}section,details,article{background:white;border:1px solid #d9e1d7;border-radius:16px;padding:20px;margin:16px 0}article{margin:10px 0}
+button,input,textarea{font:inherit;padding:10px;border-radius:9px;border:1px solid #bcc7bb;max-width:100%}input,textarea{display:block;width:100%;margin:5px 0 8px}input[type=checkbox]{display:inline;width:auto;accent-color:#125238}
+label,summary{font-weight:650}summary,button{cursor:pointer}button{background:#144b35;color:white;font-weight:700;border:none}button.primary{background:#ffcf39;color:#0d301f}button.alt{background:#e9eee8;color:#284c3d}button:disabled{opacity:.48;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:14px 0}.columns{display:grid;grid-template-columns:1fr 1fr;gap:20px}.metrics div{padding:12px;background:#eff4eb;border-radius:10px}.metrics b{display:block;font-size:25px}a{color:#176443}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#edf6ea;border-radius:10px;padding:16px}pre:empty{display:none}p{color:#506254}#status,#log{font-weight:600;overflow-wrap:anywhere}#notice{color:#913f0e}#offers b{color:#0b6341;font-size:19px}#offers{overflow-wrap:anywhere}#results{background:none;padding:0;border:0}#state{margin-left:auto;color:#ffcf39}textarea{min-height:110px;resize:vertical}
+@media(max-width:720px){.columns{display:block}header img{width:60px}h1{font-size:23px}}
+</style>
+<header><div><img src="general.png" width="88" style="border-radius:50%" alt=""><div><small>EXÉRCITO DAS OFERTAS</small><h1>General Rato · 2.4</h1></div><strong id="state"></strong></div></header>
+<main>
+<section><div class="row"><button class="primary" id="start">Iniciar buscas</button><button class="alt" id="stop">Pausar tudo</button><span id="status"></span></div>
+<div id="help" hidden><p id="why"></p>
+<button class="alt" id="focus">Ver Mercado Livre</button>
+<button id="resume" class="alt">Conferir novamente</button></div>
+<div class="grid metrics"><div><b id="pagesDone">0</b>Páginas visitadas</div><div><b id="read">0</b>Preços lidos</div><div><b id="checked">0</b>Anúncios conferidos</div><div><b id="good">0</b>Aprovados</div></div>
+<p id="timing"></p><pre id="readouts" style="font-size:14px;max-height:155px;overflow:auto"></pre><p id="notice" role="alert"></p></section>
+<details><summary>Buscas e filtros de qualidade</summary>
+<form id="config">
+<div class="columns">
+<div><label><input type="checkbox" id="info"> Informática</label><textarea id="tech" aria-label="Buscas de informática"></textarea></div>
+<div><label><input type="checkbox" id="paper"> Papelaria</label><textarea id="office" aria-label="Buscas de papelaria"></textarea></div></div>
+<p>Uma busca por termo, separado por vírgulas. Até 40 buscas entre os dois nichos. O classificador por título continua excluindo notebooks.</p>
+<div class="grid">
+<label>Preço máx. (R$)<input type="number" min=".01" max="999999" step=".01" id="maximum" required></label>
+<label>Desconto mín. (%)<input type="number" min="1" max="99" id="minimum" required></label>
+<label>Nota mínima<input type="number" min="1" max="5" step=".1" id="rating" required></label>
+<label>Nº de avaliações<input type="number" min="1" max="1000000" id="reviews" required></label>
+<label>Páginas por termo<input type="number" min="1" max="5" id="pages" required></label></div>
+<div class="columns"><label>Exigir algum termo<input id="query" placeholder="Ex. mouse, lápis"></label><label>Excluir termos<input id="exclude" placeholder="Ex. usado, recondicionado"></label></div>
+<label><input type="checkbox" id="strict"> Só aceitar ofertas com três dias anteriores de preços</label>
+<p>Após três dias, o desconto precisa valer também sobre a mediana dos mínimos diários dos últimos 30 dias. Antes disso, vale o desconto anunciado. Frete e cupons extras ficam de fora.</p>
+<label>Nome exato do canal no WhatsApp<input id="channel" placeholder="Exército das Ofertas | General Rato"></label>
+<button>Salvar e pausar</button></form></details>
+<div class="columns">
+<section id="results"><h2>Ofertas da última rodada</h2><p id="summary"></p><div id="offers"></div></section>
+<div><section><h2>Canal do WhatsApp</h2><p id="destination"></p>
+<p>Abra só uma aba do <a href="https://web.whatsapp.com/" target="_blank">WhatsApp Web</a> no canal e entre no <a href="https://www.mercadolivre.com.br/afiliados/linkbuilder" target="_blank">gerador de afiliados</a> no mesmo perfil do Chrome.</p>
+<p id="log"></p><pre id="preview"></pre>
+<div class="row"><button id="test">Testar sem enviar</button><button id="auto" class="primary">Ativar envio</button><button id="disable" class="alt">Desativar envio</button></div>
+<p>O envio vem ligado e pode publicar na primeira rodada. Para apenas testar, desative o envio. Automação experimental e não oficial. Há risco de restrição da conta. No máximo uma tentativa a cada 30 minutos, após a rodada. Confira a entrega no canal.</p></section>
+<details><summary>Histórico de tentativas</summary><div id="attempts"></div></details>
+</div></div></main>
+<script src="filters.js"></script><script src="engine.js"></script><script src="painel.js"></script></html>

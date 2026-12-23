@@ -1,0 +1,48 @@
+GENERAL RATO • EXÉRCITO DAS OFERTAS | 2.4
+Chrome 120 ou posterior para computador
+
+ENVIO AUTOMÁTICO LIGADO POR PADRÃO
+A configuração de envio da versão anterior é preservada. O botão “Iniciar com envio automático” inicia a rotina e autoriza a publicação no canal configurado assim que houver uma oferta elegível. Confira o destino antes de iniciar. Se preferir só testar, clique em Desativar envio antes de iniciar. Essa escolha fica salva. Pausar tudo interrompe a rotina e mantém sua preferência de envio.
+
+ATUALIZAÇÃO AUTOMÁTICA NO WINDOWS 64 BITS
+Para manter o histórico e a configuração, substitua uma vez o conteúdo da pasta radar antiga pelo da nova e coloque Atualizador.exe ao lado da pasta radar. Exemplo: se o manifesto estiver em Documentos/GeneralRato/radar/manifest.json, o programa deve ficar em Documentos/GeneralRato/Atualizador.exe. Não execute dentro do ZIP.
+Abra Atualizador.exe e escolha Sim para criar uma tarefa horária no Agendador de Tarefas do Windows. O programa não tem assinatura digital. Seu código-fonte está na pasta updater. A tarefa roda apenas com seu usuário conectado. Não mova a pasta depois. Para consultar agora, abra o programa outra vez e escolha Sim. Para remover a tarefa, abra e escolha Não.
+A tarefa consulta https://raw.githubusercontent.com/lvieiram9666/general-rato/main/general-rato/release.json. Apenas o conteúdo publicado nesse endereço é usado. O dono do repositório controla o código recebido. A última consulta fica em atualizacao.txt. A cópia da versão anterior fica em backup. A extensão consulta o manifesto local entre operações e tenta se recarregar. Se o painel ficar desatualizado, reabra-o. Se necessário, clique em Recarregar no Chrome. Nenhuma compra ou instalação de nova permissão é feita pelo atualizador.
+
+INSTALAÇÃO E USO
+1. Pause a versão anterior. Extraia o ZIP. Substitua os arquivos dentro da pasta radar que o Chrome já usa. Em chrome://extensions clique em Recarregar na extensão e feche o painel antigo. Para instalar do zero use Modo do desenvolvedor e Carregar sem compactação na pasta radar. Não deixe duas versões ativas.
+2. No mesmo perfil do Chrome, entre na conta de afiliado do Mercado Livre e confira a etiqueta padrão em https://www.mercadolivre.com.br/afiliados/linkbuilder. Deixe uma única aba de https://web.whatsapp.com aberta no canal, com o campo de publicação vazio. O endereço precisa mostrar /channel/ seguido do identificador. O robô confere o nome e fixa o endereço na primeira validação bem-sucedida. Uma conversa comum ou outro canal não serve.
+3. Abra o painel General Rato 2.4. Confira o nome exato do canal. Se precisar alterar, use Buscas e filtros de qualidade e Salvar e pausar. Clique em Iniciar com envio automático. Pode fechar o painel. Mantenha o computador acordado e o Chrome conectado. A rotina ativa é programada novamente quando o navegador reinicia, exceto se houver verificação pendente.
+4. O robô reutiliza uma aba temporária em segundo plano e abre o gerador quando há oferta. Não use a aba temporária para trabalhar. Se o canal não for reconhecido ou faltar link, o envio fica ligado e nenhuma mensagem é enviada naquela tentativa. O painel registra tentativas, não confirma entrega. Após cada rodada pode haver uma publicação, com intervalo mínimo de 30 minutos entre tentativas e 24 horas por código tentado.
+
+SE A BUSCA AGUARDAR
+Falhas de leitura comuns não pedem confirmação. Após três falhas seguidas, se ainda houver páginas, o robô aguarda cinco minutos. Se o Mercado Livre pedir login ou verificação, a extensão aguarda na aba já aberta, sem resolver desafios nem recarregar a página. Ao detectar resultados ou preços na aba da busca, a rotina retoma sozinha, mesmo se o site tiver alterado o caminho da página. Para anúncios individuais, o código do produto deve continuar igual. Se o site pedir uma ação, use Ver Mercado Livre. Se houver limite ou recusa de acesso, respeite a orientação do site e só retome quando o acesso estiver liberado.
+
+COMO O RADAR ESCOLHE
+• Começa com 20 buscas e até duas páginas por termo. Uma etapa a cada 30 segundos, alternando informática e papelaria e seguindo o link da próxima página quando disponível. Até 10 anúncios são conferidos por rodada. Com a configuração inicial, conte com cerca de 25 minutos para uma rodada completa sem atrasos. Chrome, conexão e quantidade de páginas podem mudar esse tempo. A próxima rodada começa após uma pausa de 15 minutos.
+• O robô lê os preços carregados no resultado. Pode não ler anúncios patrocinados, páginas com estrutura diferente e conteúdo carregado só ao rolar.  Confira a mensagem no painel. Não há varredura do catálogo inteiro.
+• O título deve pertencer a um dos dois nichos. Notebooks são excluídos por palavras no título. Acessórios para notebook podem entrar. Os filtros manuais de inclusão e exclusão aceitam termos separados por vírgula. Incluir um termo na lista de buscas não desativa a classificação por nicho.
+• Teto inicial de R$ 300 sem frete e desconto de pelo menos 20%. Nota do produto a partir de 4,5 de 5 e no mínimo 10 avaliações. O radar agrupa por código e título normalizado e ordena por desconto, nota e volume de avaliações. Não compara variações individualmente.
+• Na página do anúncio, procura o nome do vendedor e um sinal textual de reputação positiva, como MercadoLíder. É uma heurística. Se não reconhecer nome, sinal de reputação, nota, número de avaliações ou preços, descarta o anúncio. A ausência desses dados pode resultar em uma rodada sem ofertas. O preço e o vendedor são conferidos de novo antes de gerar o link. Não considera cupons extras, frete, disponibilidade regional nem garante comissão.
+• Histórico local por código do produto, inclusive sem promoção. Até 4 mil códigos, menor preço diário e janela de comparação de 30 dias anteriores, horário de Brasília. Um código de catálogo pode envolver vendedores diferentes. Após três dias anteriores observados, o desconto é calculado sobre o menor entre o preço riscado e a mediana dos mínimos diários. Sem esse histórico, vale o desconto anunciado, a menos que a opção de exigir três dias esteja marcada. Não é prova de que o desconto é real. O texto enviado mostra o preço riscado e o atual do anúncio.
+
+LIMITES
+A automação de interface é experimental e não oficial. Podem ocorrer mudanças de layout, restrições de conta e bloqueios. Siga as regras das plataformas. A extensão salva localmente configurações, histórico de preços, prévia e até 50 tentativas. Não envie senhas, códigos, cookies ou chaves a ninguém.
+
+MODELO DE PUBLICAÇÃO
+🚨 *ATENÇÃO, TROPA!*
+
+🪖 OPERAÇÃO PREÇO BAIXO
+
+🖱️ Mouse sem fio Logitech
+
+❌ De R$ 99,90
+✅ Por *R$ 49,90*
+
+🎯 Missão liberada!
+
+🔗 [link gerado pelo Mercado Livre]
+
+_Dispensados, soldados!_ 🫡
+
+Publicidade • Posso receber comissão pela compra.
