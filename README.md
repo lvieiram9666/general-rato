@@ -2,6 +2,13 @@
 
 Extensão local do Chrome para selecionar ofertas de informática e papelaria, gerar links pelo painel de afiliados do Mercado Livre e preparar publicações no canal configurado do WhatsApp Web.
 
+## Instalação pelo ZIP do GitHub
+
+1. Extraia o ZIP inteiro em uma pasta permanente. Abra general-rato-main e localize a pasta radar que contém manifest.json e general.png.
+2. Em chrome://extensions, ative o Modo do desenvolvedor e clique em Carregar sem compactação. Selecione apenas radar. O seletor mostra pastas e pode ocultar arquivos.
+3. Se já usa a extensão, preserve a pasta original, copie os arquivos de radar para ela e clique em Recarregar na extensão existente. Evite duas cópias ativas.
+4. O ZIP do GitHub traz o código-fonte do atualizador na pasta updater. O executável do pacote Windows deve ficar ao lado da pasta radar, no mesmo diretório que a contém.
+
 ## Uso
 
 O pacote inicial para Windows inclui a pasta radar com identidade visual e o atualizador. Mantenha essa pasta em local permanente. Siga o guia LEIA-ME.txt. O envio automático pode publicar na primeira rodada quando o nome do canal e o endereço são confirmados. Para apenas conferir resultados, desative o envio antes de iniciar.
@@ -10,7 +17,7 @@ O número de páginas visitadas inclui as páginas sem leitura. O diagnóstico p
 
 ## Atualizações
 
-A fonte de distribuição é general-rato/release.json na branch main. Cada pacote contém os arquivos de execução em texto UTF-8, a versão e os resumos SHA-256. A imagem general.png permanece na instalação local. O atualizador mantém os dados no perfil do Chrome. O programa consulta a fonte por HTTPS e aceita apenas os nomes previstos e a mesma estrutura do manifesto, exceto a versão. Os resumos verificam a integridade dos arquivos. Quem tiver acesso de escrita à fonte poderá publicar código para os computadores inscritos.
+A fonte de distribuição é general-rato/release.json na branch main. Cada pacote contém os arquivos de execução em texto UTF-8, a versão e os resumos SHA-256. O atualizador preserva a imagem general.png da instalação local. O atualizador mantém os dados no perfil do Chrome. O programa consulta a fonte por HTTPS e aceita apenas os nomes previstos e a mesma estrutura do manifesto, exceto a versão. Os resumos verificam a integridade dos arquivos. Quem tiver acesso de escrita à fonte poderá publicar código para os computadores inscritos.
 
 Para publicar, edite os arquivos da pasta radar, incremente version em manifest.json e execute python release.py na raiz. Confira o pacote e publique junto com o código na main. Use a mesma pasta local do Chrome. Um pacote com novas permissões exige revisão e instalação manual. Uma nova versão do atualizador também exige instalação manual.
 
