@@ -1,0 +1,21 @@
+# General Rato
+
+Extensão local do Chrome para selecionar ofertas de informática e papelaria, gerar links pelo painel de afiliados do Mercado Livre e preparar publicações no canal configurado do WhatsApp Web.
+
+## Uso
+
+O pacote inicial para Windows inclui a pasta radar com identidade visual e o atualizador. Mantenha essa pasta em local permanente. Siga o guia LEIA-ME.txt. O envio automático pode publicar na primeira rodada quando o nome do canal e o endereço são confirmados. Para apenas conferir resultados, desative o envio antes de iniciar.
+
+O número de páginas visitadas inclui as páginas sem leitura. O diagnóstico por busca informa quantos cartões foram identificados e os motivos dos descartes. A leitura depende do layout dos sites, da conta e das permissões no navegador. Não há garantia de comissão ou entrega. Respeite as políticas das plataformas. A automação do WhatsApp Web é experimental e pode causar restrições de conta. Login, CAPTCHA e bloqueios de acesso podem interromper a coleta.
+
+## Atualizações
+
+A fonte de distribuição é general-rato/release.json na branch main. Cada pacote contém os arquivos de execução em texto UTF-8, a versão e os resumos SHA-256. A imagem general.png permanece na instalação local. O atualizador mantém os dados no perfil do Chrome. O programa consulta a fonte por HTTPS e aceita apenas os nomes previstos e a mesma estrutura do manifesto, exceto a versão. Os resumos verificam a integridade dos arquivos. Quem tiver acesso de escrita à fonte poderá publicar código para os computadores inscritos.
+
+Para publicar, edite os arquivos da pasta radar, incremente version em manifest.json e execute python release.py na raiz. Confira o pacote e publique junto com o código na main. Use a mesma pasta local do Chrome. Um pacote com novas permissões exige revisão e instalação manual. Uma nova versão do atualizador também exige instalação manual.
+
+O programa de atualização do Windows pode ser compilado com Go a partir da pasta updater. Defina GOOS=windows e GOARCH=amd64 no ambiente e use
+
+    go build -trimpath -ldflags="-H windowsgui -s -w -X main.source=https://raw.githubusercontent.com/lvieiram9666/general-rato/main/general-rato/release.json" -o Atualizador.exe
+
+O agendamento só é criado após a confirmação local. Para removê-lo, abra o atualizador de novo e escolha Não. O nome da tarefa é GeneralRato-Atualizar.
