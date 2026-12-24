@@ -38,6 +38,14 @@ async function render(init=false){
  if(init)sample()
  document.body.classList.toggle('live',!!s.active)
  el('stop').disabled=!s.active&&!s.pending
+ const bound=/^\/channel\/[A-Za-z0-9_-]+\/?$/.test(s.verified||'')?'https://web.whatsapp.com'+s.verified:''
+ el('targetLine').textContent='Canal de destino · '+(s.channel||'Não configurado')
+ el('channelDetails').textContent=bound?'Endereço salvo. O nome e o endereço serão conferidos em cada envio.':'Endereço pendente. Abra o canal no WhatsApp Web e clique em Conferir canal sem enviar.'
+ el('bound').textContent=bound||'Endereço ainda não confirmado'
+ el('channelLink').hidden=!bound
+ el('channelLink').href=bound||'https://web.whatsapp.com/'
+ el('channelLink').textContent=bound
+ el('verifyChannel').disabled=dirty||!s.channel
  el('mode').textContent=s.auto?'Envio automático ligado':'Envio desligado'
  el('sendState').textContent=el('mode').textContent
  el('brief').textContent=s.log||'Confira o destino antes de iniciar.'
@@ -55,7 +63,7 @@ async function render(init=false){
  el('why').textContent=s.pending?.signal?'Sinal detectado: '+s.pending.signal+'.':''
  el('resume').hidden=['login','check'].includes(s.pending?.reason)
  el('resume').disabled=dirty||s.active
- el('start').disabled=s.active||dirty||!!s.pending
+ el('start').disabled=(s.auto&&!s.channel)||s.active||dirty||!!s.pending
  el('start').textContent=s.auto?'Iniciar com envio automático':'Iniciar só buscas'
  el('test').disabled=dirty||s.auto||!s.active||!s.items?.length||!s.channel
  el('auto').disabled=dirty||!s.channel||s.auto
@@ -77,7 +85,7 @@ async function render(init=false){
  el('attempts').textContent=s.attempts?.length?'':'Nenhuma tentativa registrada.'
  for(const x of s.attempts||[]){
  const p=document.createElement('p')
- p.textContent=timestamp(x.last)+' · '+x.title+' · '+br(x.now)
+ p.textContent=timestamp(x.last)+' · '+(x.channel?x.channel+' · ':'')+x.title+' · '+br(x.now)
  el('attempts').append(p)
  }
 }
@@ -111,7 +119,7 @@ el('config').onsubmit=async e=>{
  render(true)
  }
 }
-for(const type of ['focus','resume','start','stop','test','auto','disable'])el(type).onclick=async()=>{
+for(const type of ['focus','resume','start','stop','test','auto','disable','verifyChannel'])el(type).onclick=async()=>{
  const {channel}=await db.get('channel')
  if(type==='auto'&&!confirm('Autorizar o envio de ofertas ao canal “'+channel+'”? A primeira tentativa pode ocorrer agora. As próximas serão automáticas.'))return
  el(type).disabled=true
@@ -121,3 +129,65 @@ for(const type of ['focus','resume','start','stop','test','auto','disable'])el(t
 }
 chrome.storage.onChanged.addListener(changes=>{if(keys.some(k=>k in changes))render()})
 render(true)
+
+// Uma janela aberta pelo operador e uma origem de produção específica.
+const production='https://general-rato.netlify.app'
+let remote,connected=false,heartbeat=0,timer,sequence=0
+async function snapshot(){
+ const n=++sequence
+ const state=await db.get(keys)
+ if(state.pending)state.pending={reason:state.pending.reason,signal:state.pending.signal}
+ if(connected&&n===sequence)remote.postMessage({gr:'state',state},production)
+}
+function disconnect(){
+ clearInterval(timer)
+ connected=false
+ remote=null
+ el('online').textContent='Abrir painel online ↗'
+ el('bridgeInfo').textContent='Painel online desconectado. O robô mantém o estado local.'
+}
+el('online').onclick=()=>{
+ if(connected){remote.postMessage({gr:'bye'},production);disconnect();return}
+ clearInterval(timer)
+ remote=window.open(production+'/','_blank')
+ if(!remote){el('bridgeInfo').textContent='O Chrome não abriu a janela. Permita a abertura ou use o painel local.';return}
+ el('bridgeInfo').textContent='Aguardando o painel do Netlify. Mantenha esta aba aberta.'
+ heartbeat=Date.now()
+ timer=setInterval(()=>{
+ if(!remote||remote.closed||Date.now()-heartbeat>120000){disconnect();return}
+ remote.postMessage({gr:'hello'},production)
+ },2000)
+}
+window.addEventListener('message',async e=>{
+ if(!remote||e.source!==remote||e.origin!==production||!e.data)return
+ const {gr,id,command}=e.data
+ if(gr==='ready'){
+ heartbeat=Date.now()
+ connected=true
+ el('online').textContent='Desconectar painel online'
+ el('bridgeInfo').textContent='Netlify conectado. Mantenha esta aba aberta para controlar o robô pelo site.'
+ await snapshot().catch(disconnect)
+ return
+ }
+ if(!connected||gr!=='request'||!Number.isSafeInteger(id))return
+ const answer=error=>e.source.postMessage({gr:'reply',id,error},production)
+ try{
+ if(!['verifyChannel','start','stop','disable','auto','test','save','focus','resume'].includes(command?.type))throw Error('Ação inválida.')
+ if(dirty&&!['stop','disable'].includes(command.type))throw Error('Salve as alterações no painel local.')
+ const {channel}=await db.get('channel')
+ if(command.type==='save'){
+ const c=command.config
+ for(const [key,value] of Object.entries(defaults)){
+ if(typeof c?.[key]!==typeof value||typeof c[key]==='string'&&c[key].length>3000)throw Error('Configuração inválida.')
+ }
+ if(!channel||c.channel!==channel)throw Error('Altere o destino no painel local da extensão.')
+ validate(c)
+ }else if(['start','auto','verifyChannel'].includes(command.type)&&command.channel!==channel)throw Error('O canal mudou. Confira o destino.')
+ const error=await chrome.runtime.sendMessage({type:command.type,channel,config:command.type==='save'?command.config:undefined})
+ if(!error&&command.type==='save')await render(true)
+ answer(error||'')
+ await snapshot()
+ }catch(err){answer(err.message)}
+})
+chrome.storage.onChanged.addListener(changes=>{if(connected&&keys.some(k=>k in changes))snapshot().catch(disconnect)})
+window.addEventListener('pagehide',()=>{if(connected)remote.postMessage({gr:'bye'},production);disconnect()})

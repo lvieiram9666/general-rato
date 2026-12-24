@@ -21,7 +21,7 @@ async function generate(url){
  }
  return ''
 }
-async function publish(name,path,msg,dry){
+async function publish(name,path,msg,dry,session){
  const root=document.querySelector('#main')||document.querySelector('main')
  const check=()=>location.origin==='https://web.whatsapp.com'&&root?.isConnected&&location.pathname===path&&/^\/channel\/[A-Za-z0-9_-]+\/?$/.test(path)&&[...root.querySelectorAll('header [title],header span,header h1,header h2')].some(e=>e.getClientRects().length&&(e.title===name||(e.innerText||"").trim()===name))
  const input=root?.querySelector('footer [contenteditable=true]')
@@ -31,8 +31,8 @@ async function publish(name,path,msg,dry){
  if(!check()||!document.execCommand('insertText',false,msg))return 'Não consegui preencher a publicação.'
  await new Promise(r=>setTimeout(r,1100))
  const send=root.querySelector('footer [data-icon="send"],footer [data-icon="wds-ic-send-filled"],footer button[aria-label="Enviar"]')
- const state=await chrome.storage.local.get(['auto','active','verified','channel'])
- if(!state.auto||!state.active||state.channel!==name||state.verified!==path)return 'Envio interrompido. Confira o rascunho.'
+ const state=await chrome.storage.local.get(['auto','active','verified','channel','session'])
+ if(state.session!==session||!state.auto||!state.active||state.channel!==name||state.verified!==path)return 'Envio interrompido. Confira o rascunho.'
  if(!check()||input.innerText.trim().replace(/\s+/g,' ')!==msg.replace(/\s+/g,' ')||!send)return 'Envio cancelado. Confira o rascunho.'
  ;(send.closest('button,[role=button]')||send).click()
  await new Promise(r=>setTimeout(r,2000))
@@ -49,13 +49,23 @@ function message(p,link,copy=defaults){
 }
 async function targetChannel(s){
  if(!s.channel)throw Error('Salve o nome do canal.')
- const tabs=await chrome.tabs.query({url:'https://web.whatsapp.com/*'})
+ let tabs=await chrome.tabs.query({url:'https://web.whatsapp.com/*'})
+ if(!tabs.length&&s.verified&&/^\/channel\/[A-Za-z0-9_-]+\/?$/.test(s.verified)){
+ const t=await chrome.tabs.create({url:'https://web.whatsapp.com'+s.verified,active:false})
+ for(let i=0;i<20;i++){
+ if(!await alive(s.session))throw Error('Operação cancelada.')
+ await sleep(1000)
+ if(await execute(t.id,publish,s.channel,s.verified,'',true).catch(()=>null)==='ok')break
+ }
+ tabs=await chrome.tabs.query({url:'https://web.whatsapp.com/*'})
+ }
  const path=tabs.length===1?new URL(tabs[0].url).pathname:''
  if(!/^\/channel\/[A-Za-z0-9_-]+\/?$/.test(path))throw Error('Abra apenas uma aba do WhatsApp Web no canal. O endereço deve conter /channel/.')
  if(s.verified&&s.verified!==path)throw Error('O endereço do canal difere do destino salvo.')
  const check=await execute(tabs[0].id,publish,s.channel,path,'',true)
  if(check!=='ok')throw Error(check||'Canal não confirmado.')
- if(!await alive(s.session))throw Error('Operação cancelada.')
+ const latest=await db.get(['session','verified','channel'])
+ if(latest.session!==s.session||latest.channel!==s.channel||latest.verified&&latest.verified!==path)throw Error('O destino mudou. Verifique o canal.')
  if(!s.verified)await db.set({verified:path})
  return {path,id:tabs[0].id}
 }
@@ -92,9 +102,11 @@ async function run(dry){
  const last=Date.now()
  const sent=Object.fromEntries(Object.entries(s.sent||{}).filter(([,t])=>last-t<DAY))
  sent[p.id]=last
- const attempts=[{last,title:p.title,now:p.now},...(s.attempts||[])].slice(0,50)
+ const attempts=[{last,channel:s.channel,path,title:p.title,now:p.now},...(s.attempts||[])].slice(0,50)
  await db.set({last,sent,attempts,preview,log:'Tentando publicar…'})
- const result=await execute(id,publish,s.channel,path,preview,false)
+ const finalTabs=await chrome.tabs.query({url:'https://web.whatsapp.com/*'})
+ if(finalTabs.length!==1||finalTabs[0].id!==id||new URL(finalTabs[0].url).pathname!==path||!await alive(s.session))throw Error('Canal alterado antes da publicação.')
+ const result=await execute(id,publish,s.channel,path,preview,false,s.session)
  if(result!=='ok')throw Error(result||'Verifique a publicação.')
  await db.set({log:'Envio acionado às '+new Date().toLocaleTimeString('pt-BR')+'. Confira a entrega no canal.'})
  }catch(e){

@@ -1,5 +1,10 @@
-GENERAL RATO • EXÉRCITO DAS OFERTAS | 2.5
+GENERAL RATO • EXÉRCITO DAS OFERTAS | 2.6
 Chrome 120 ou posterior para computador
+
+CANAL E PAINEL ONLINE
+Abra uma única aba do WhatsApp Web no canal Exército das Ofertas | General Rato. No Chrome, abra a extensão e use Abrir painel online. Essa ação autoriza a aba que você abriu em https://general-rato.netlify.app a acompanhar as ofertas, editar filtros e controlar o envio enquanto estiver conectada. Mantenha o painel local aberto para usar os comandos online. Desconectar o painel mantém a rotina em execução. Para interrompê-la, clique em Pausar tudo.
+
+O destino é configurado na extensão. Na aba WhatsApp, Conferir canal sem enviar valida nome e caminho /channel/ sem publicar. Iniciar com envio automático também faz a verificação e salva o endereço na primeira correspondência. O robô pode reabrir o endereço salvo quando não há uma aba do WhatsApp Web. Se houver outra conversa aberta, o envio aguarda. Para usar apenas a extensão, abra o painel local e use os mesmos comandos.
 
 ENVIO AUTOMÁTICO LIGADO POR PADRÃO
 A configuração de envio da versão anterior é preservada. O botão “Iniciar com envio automático” inicia a rotina e autoriza a publicação no canal configurado assim que houver uma oferta elegível. Confira o destino antes de iniciar. Se preferir só testar, clique em Desativar envio antes de iniciar. Essa escolha fica salva. Pausar tudo interrompe a rotina e mantém sua preferência de envio.
@@ -12,7 +17,7 @@ A tarefa consulta https://raw.githubusercontent.com/lvieiram9666/general-rato/ma
 INSTALAÇÃO E USO
 1. Pause a versão anterior. Extraia o ZIP. Substitua os arquivos dentro da pasta radar que o Chrome já usa. Em chrome://extensions clique em Recarregar na extensão e feche o painel antigo. Para instalar do zero use Modo do desenvolvedor e Carregar sem compactação na pasta radar. Não deixe duas versões ativas.
 2. No mesmo perfil do Chrome, entre na conta de afiliado do Mercado Livre e confira a etiqueta padrão em https://www.mercadolivre.com.br/afiliados/linkbuilder. Deixe uma única aba de https://web.whatsapp.com aberta no canal, com o campo de publicação vazio. O endereço precisa mostrar /channel/ seguido do identificador. O robô confere o nome e fixa o endereço na primeira validação bem-sucedida. Uma conversa comum ou outro canal não serve.
-3. Abra o painel General Rato 2.5. Confira o nome exato do canal. Se precisar alterar, use Buscas e filtros e Salvar e pausar. Clique em Iniciar com envio automático. Pode fechar o painel. Mantenha o computador acordado e o Chrome conectado. A rotina ativa é programada novamente quando o navegador reinicia, exceto se houver verificação pendente.
+3. Abra o painel General Rato 2.6. Confira o nome exato do canal. Se precisar alterar, use Buscas e filtros e Salvar e pausar. Clique em Iniciar com envio automático. Pode fechar o painel. Mantenha o computador acordado e o Chrome conectado. A rotina ativa é programada novamente quando o navegador reinicia, exceto se houver verificação pendente.
 4. O robô reutiliza uma aba temporária em segundo plano e abre o gerador quando há oferta. Não use a aba temporária para trabalhar. Se o canal não for reconhecido ou faltar link, o envio fica ligado e nenhuma mensagem é enviada naquela tentativa. O painel registra tentativas, não confirma entrega. Após cada rodada pode haver uma publicação, com intervalo mínimo de 30 minutos entre tentativas e 24 horas por código tentado.
 
 SE A BUSCA AGUARDAR

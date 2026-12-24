@@ -186,8 +186,18 @@ async function waitForMarket(e){
 // enviar novas buscas até que o conteúdo solicitado esteja de volta.
 async function tickRadar(){
  if(working||busy)return
- const {active,pending,session}=await db.get(['active','pending','session'])
- if(active)return step()
+ const {active,pending,session,auto,verified,channel}=await db.get(['active','pending','session','auto','verified','channel'])
+ if(active){
+ if(auto&&!verified&&channel){
+ try{
+ await targetChannel({session,verified,channel})
+ if(await alive(session))await db.set({log:'Canal conferido · '+channel})
+ }catch(e){
+ if(await alive(session))await db.set({log:'Envio aguardando o canal. '+e.message})
+ }
+ }
+ return step()
+ }
  if(!pending||!['login','check'].includes(pending.reason))return
  const tab=await chrome.tabs.get(pending.id).catch(()=>null)
  if(!tab){
@@ -243,6 +253,18 @@ async function command(msg){
  await db.set({active:true,session:crypto.randomUUID(),pending:null,status:'Conferindo a aba aberta…'})
  await chrome.alarms.create('radar',{periodInMinutes:0.5})
  await step(pending.id)
+ return
+ }
+ if(msg.type==='verifyChannel'){
+ if(working||busy)throw Error('Aguarde o fim da leitura atual.')
+ const s=await db.get(['session','verified','channel'])
+ if(!s.channel||s.channel!==msg.channel)throw Error('Confira o canal salvo.')
+ busy=true
+ try{
+ const result=await targetChannel(s)
+ await db.set({log:'Canal conferido sem envio · '+s.channel+' · '+result.path})
+ }catch(e){await db.set({log:'Não foi possível confirmar o canal. '+e.message});throw e}
+ finally{busy=false}
  return
  }
  if(msg.type==='disable')return db.set({auto:false,log:'Envio desativado por você.'})

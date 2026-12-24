@@ -2,7 +2,7 @@ const defaults={
  info:true,paper:true,minimum:20,maximum:300,rating:4.5,reviews:10,pages:2,
  tech:'mouse, teclado, mousepad, pen drive, headset, webcam, cabo USB, suporte para notebook, hub USB, adaptador USB',
  office:'caderno, caneta, lápis, borracha escolar, papel A4, marca-texto, estojo escolar, lapiseira, fichário, agenda',
- exclude:'',query:'',channel:'',strict:false,opening:'ATENÇÃO, TROPA!',operation:'OPERAÇÃO PREÇO BAIXO',closing:'Dispensados, soldados!'
+ exclude:'',query:'',channel:'Exército das Ofertas | General Rato',strict:false,opening:'ATENÇÃO, TROPA!',operation:'OPERAÇÃO PREÇO BAIXO',closing:'Dispensados, soldados!'
 }
 const DAY=86400000
 function jobs(s){

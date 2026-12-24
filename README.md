@@ -2,7 +2,13 @@
 
 Extensão local do Chrome para selecionar ofertas de informática e papelaria, gerar links pelo painel de afiliados do Mercado Livre e preparar publicações no canal configurado do WhatsApp Web.
 
-## App local 2.5
+## Painel conectado 2.6
+
+Abra uma única aba do WhatsApp Web no canal Exército das Ofertas | General Rato e entre na conta de afiliado do Mercado Livre. No ícone da extensão, clique em **Abrir painel online**. Use a nova aba do [painel do Netlify](https://general-rato.netlify.app/) e mantenha a extensão aberta durante o controle remoto. O site aberto diretamente mostra as instruções de conexão e o modo manual.
+
+O painel aberto pela extensão pode consultar resultados e controlar buscas, filtros e envio. O canal só pode ser alterado localmente. O endereço é identificado na primeira conferência bem-sucedida. Use **Conferir canal sem enviar** na aba WhatsApp ou inicie com envio automático. Verifique o destino na tela. Desconectar encerra o controle online. Use **Pausar tudo** para interromper a rotina.
+
+## App local 2.6
 
 Clique no ícone da extensão para abrir a Visão geral. Em Buscas e filtros, ajuste a seleção, o canal e as frases da mensagem. Na aba WhatsApp, confira o envio antes de começar. Em Atividade, veja os diagnósticos e as tentativas.
 

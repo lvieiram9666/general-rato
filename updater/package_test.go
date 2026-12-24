@@ -17,7 +17,7 @@ func TestRelease(t *testing.T) {
 			t.Fatal(e)
 		}
 		if f == "manifest.json" {
-			raw = []byte(strings.Replace(string(raw), "2.5", "2.4", 1))
+			raw = []byte(strings.Replace(string(raw), "2.6", "2.5", 1))
 		}
 		if e = os.WriteFile(filepath.Join(dir, f), raw, 0600); e != nil {
 			t.Fatal(e)

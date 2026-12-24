@@ -27,27 +27,46 @@ input,textarea{display:block;width:100%;margin:5px 0 14px;color:#19392c}input[ty
 #attempts p{border-top:1px solid #dde5df;padding:12px 0}.space{margin-top:18px}#destination,#dest{font-weight:700;color:#193b2d}
 @media(max-width:960px){nav{order:3;width:100%}.version{margin-left:auto}.radar{opacity:.5;right:-90px}.hero p{max-width:80%}.metrics{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.columns{grid-template-columns:1fr}nav{display:grid;grid-template-columns:1fr 1fr}nav button{padding:9px 5px;font-size:14px}.hero,section,.metrics section{padding:16px}.radar{opacity:.2}.hero p{max-width:100%}.metrics .row{font-size:14px}.grid{gap:9px}h1{font-size:26px}main{padding-top:16px}.version{font-size:12px}header strong{font-size:20px}small{font-size:10px}}
+#targetLine{color:#ffdf80;font-weight:650}#channelLink,#bound{overflow-wrap:anywhere}#connection{font-size:14px}#connection span{flex:1;min-width:180px}
 </style>
-<header><div><img src="general.png" width="65" height="65" alt=""><div><small>EXÉRCITO DAS OFERTAS</small><strong>General Rato</strong></div><nav><button data-tab="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Ofertas</button><button data-tab="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5m4 0h9M3 18h10m4 0h4M8 3h4v6H8zM13 15h4v6h-4z"/></svg>Buscas e filtros</button><button data-tab="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 3 7L3 21l1-6z M8 10h8m-8 4h5"/></svg>Mensagem</button><button data-tab="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-7L3 8m0-5v5h5m4-1v5l4 2"/></svg>Histórico</button></nav><span class="version">Web · Manual</span></div></header>
-
-<main><div data-view="0">
-<section class="hero"><div class="radar"></div><small>EXÉRCITO DAS OFERTAS</small><h1>Radar de ofertas</h1>
-<p id="criteria"></p><p>Este painel funciona em modo manual. A busca e o envio automáticos continuam na extensão do Chrome.</p>
-<div class="row"><button data-goto="2" class="primary">Preparar oferta</button><button data-goto="1" class="alt">Editar filtros</button></div></section>
-<div class="columns"><section><h2>Buscar no Mercado Livre</h2><p>Escolha um termo para abrir os anúncios em outra aba.</p><div id="searches" class="row"></div></section>
-<section><h2>Canal do WhatsApp</h2><p class="pill">Envio manual</p><p>Gere o link na sua conta de afiliado, prepare a mensagem e confira o canal antes de publicar.</p>
-<p><a href="https://www.mercadolivre.com.br/afiliados/linkbuilder" target="_blank" rel="noopener noreferrer">Gerador de links ↗</a></p>
-<a href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">WhatsApp Web ↗</a></section></div></div>
-<section data-view="1" hidden><h1>Buscas e filtros</h1><p>Preferências salvas apenas neste navegador. A extensão tem configurações próprias.</p>
-<form id="prefs"><div class="columns"><div><label><input type="checkbox" id="info"> Informática</label><textarea id="tech" aria-label="Termos de informática"></textarea></div><div><label><input id="paper" type="checkbox"> Papelaria</label><textarea id="office" aria-label="Termos de papelaria"></textarea></div></div>
-<p>Separe os termos por vírgulas. Notebooks ficam de fora, acessórios podem entrar.</p>
-<div class="grid"><label>Preço máximo (R$)<input type="number" min="0.01" step="0.01" max="999999" id="maximum" required></label><label>Desconto mínimo (%)<input type="number" id="minimum" min="1" max="99" required></label></div>
-<label>Excluir termos<input id="exclude"></label><h2>Mensagem da tropa</h2>
-<div class="grid"><label>Chamada<input id="opening" maxlength="72" required></label><label>Operação<input id="operation" maxlength="72" required></label><label>Despedida<input id="closing" maxlength="72" required></label></div><button>Salvar filtros</button></form></section>
-<div data-view="2" hidden><div class="columns"><section><h2>Preparar oferta</h2><form id="draft">
-<label>Produto<input id="product" required maxlength="180" placeholder="Mouse sem fio"></label>
-<div class="grid"><label>De (R$)<input id="old" required type="number" min="0.01" max="9999999" step="0.01"></label><label>Por (R$)<input id="now" required type="number" min="0.01" max="9999999" step="0.01"></label></div>
-<label>Link de afiliado<input type="url" id="link" required placeholder="https://meli.la/…"></label><p><a href="https://www.mercadolivre.com.br/afiliados/linkbuilder" target="_blank" rel="noopener noreferrer">Gerar no Mercado Livre ↗</a></p><button>Conferir e montar mensagem</button></form></section>
-<section><h2>Prévia do WhatsApp</h2><p id="hint">Preencha os dados para conferir os filtros.</p><pre id="preview"></pre><button disabled id="copy">Copiar mensagem</button> <a href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">Abrir WhatsApp ↗</a></section></div></div>
-<section data-view="3" hidden><h1>Histórico local</h1><p>Últimas 50 mensagens copiadas neste navegador. A entrega no canal não é confirmada aqui.</p><div id="history"></div></section>
-<p class="space" role="status" id="notice"></p></main><script src="filters.js"></script><script src="app.js"></script></html>
+<header><div><img src="general.png" width="65" height="65" alt=""><div><small>EXÉRCITO DAS OFERTAS</small><strong>General Rato</strong></div><nav><button data-tab="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Visão geral</button><button data-tab="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5m4 0h9M3 18h10m4 0h4M8 3h4v6H8zM13 15h4v6h-4z"/></svg>Buscas e filtros</button><button data-tab="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 3 7L3 21l1-6z M8 10h8m-8 4h5"/></svg>WhatsApp</button><button data-tab="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-7L3 8m0-5v5h5m4-1v5l4 2"/></svg>Atividade</button></nav><span class="version" id="badge">Web · Desconectado</span></div></header>
+<main><div id="offline"><section class="hero"><div class="radar"></div><small>RADAR DE OFERTAS</small><h1>Conecte o robô ao painel</h1><p id="targetLineOffline" style="color:#ffdf80">Canal padrão · Exército das Ofertas | General Rato</p><p>O robô roda no Chrome do seu computador. Para ver o destino confirmado e comandar as buscas, conecte a extensão.</p></section>
+<div class="columns"><section><h2>Conectar pelo Chrome</h2><ol><li>Abra o canal no <a href="https://web.whatsapp.com/" target="_blank" rel="noopener">WhatsApp Web</a> e entre no <a href="https://www.mercadolivre.com.br/afiliados/linkbuilder" target="_blank" rel="noopener">Mercado Livre</a>.</li><li>Em Extensões 🧩, clique em <b>General Rato</b> (versão 2.6 ou posterior).</li><li>Na extensão, clique em <b>Abrir painel online</b>. Use a nova aba e mantenha a aba da extensão aberta.</li></ol><p>Se o site não se conectar, use os mesmos controles na extensão.</p></section>
+<section><h2>Primeira rodada</h2><p>Clique em <b>Iniciar com envio automático</b>. O robô identifica o endereço pela aba aberta e confere o nome antes de publicar.</p><p>Sem conexão, esta página não controla o envio.</p><a href="/manual.html">Preparar uma oferta manualmente →</a></section></div></div>
+<div id="dashboard" hidden><div class="row" style="margin-bottom:16px"><b>Conectado à extensão</b><span>Mantenha a aba local aberta.</span><a href="/manual.html" target="_blank" rel="noopener">Modo manual ↗</a></div><p id="notice" role="alert"></p>
+<div data-view="0">
+<section class="hero"><div class="radar"></div><small>RADAR DE OFERTAS</small><h1 id="state"></h1><p id="targetLine"></p><p id="status" role="status"></p>
+<div class="row"><button class="primary" id="start">Iniciar buscas</button><button id="stop">Pausar tudo</button></div></section>
+<div id="help" class="space" hidden><p id="why"></p><button id="focus">Ver Mercado Livre</button> <button class="alt" id="resume">Conferir novamente</button></div>
+<div class="grid metrics"><section><div class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM3 8h18M7 13h3m-3 4h7"/></svg>Páginas visitadas</div><b id="pagesDone">0</b></section><section><div class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h9l10 10-9 9L3 12z M8 7v1"/></svg>Preços lidos</div><b id="read">0</b></section><section><div class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M7 10l2 2 4-4"/></svg>Anúncios conferidos</div><b id="checked">0</b></section><section><div class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l6 6L21 5"/></svg>Ofertas aprovadas</div><b id="good">0</b></section></div><p id="timing"></p>
+<div class="columns"><section><h2>Ofertas da última rodada</h2><p id="summary"></p><div id="offers"></div><button class="alt" data-goto="3">Ver atividade →</button></section>
+<section><h2>Canal do WhatsApp</h2><span id="mode" class="pill"></span><p id="dest"></p><p id="bound"></p><p id="brief"></p><button data-goto="2">Gerenciar envio →</button></section></div>
+</div>
+<section data-view="1" hidden><h1>Buscas e filtros</h1><p>Editar pausa o robô. Salvar limpa os resultados da rodada e mantém o histórico de preços.</p><form id="config">
+<div class="columns">
+<div><label><input type="checkbox" id="info"> Informática</label><textarea id="tech" aria-label="Buscas de informática"></textarea></div>
+<div><label><input type="checkbox" id="paper"> Papelaria</label><textarea id="office" aria-label="Buscas de papelaria"></textarea></div></div>
+<p>Uma busca por termo, separado por vírgulas. Até 40 buscas entre os dois nichos. O classificador por título continua excluindo notebooks.</p>
+<div class="grid">
+<label>Preço máx. (R$)<input type="number" min=".01" max="999999" step=".01" id="maximum" required></label>
+<label>Desconto mín. (%)<input type="number" min="1" max="99" id="minimum" required></label>
+<label>Nota mínima<input type="number" min="1" max="5" step=".1" id="rating" required></label>
+<label>Nº de avaliações<input type="number" min="1" max="1000000" id="reviews" required></label>
+<label>Páginas por termo<input type="number" min="1" max="5" id="pages" required></label></div>
+<div class="columns"><label>Exigir algum termo<input id="query" placeholder="Ex. mouse, lápis"></label><label>Excluir termos<input id="exclude" placeholder="Ex. usado, recondicionado"></label></div>
+<label><input type="checkbox" id="strict"> Só aceitar ofertas com três dias anteriores de preços</label>
+<p>Após três dias, o desconto precisa valer também sobre a mediana dos mínimos diários dos últimos 30 dias. Antes disso, vale o desconto anunciado. Frete e cupons extras ficam de fora.</p>
+<label>Canal de destino (alteração pela extensão)<input id="channel" readonly title="Altere o canal na extensão" required maxlength="120" placeholder="Exército das Ofertas | General Rato"></label>
+<h2>Mensagem do canal</h2>
+<div class="grid"><label>Chamada<input id="opening" required maxlength="72"></label><label>Operação<input id="operation" required maxlength="72"></label><label>Despedida<input id="closing" required maxlength="72"></label></div>
+<p>O robô inclui o produto, os preços, o link de afiliado e o aviso de publicidade.</p>
+<pre id="sample"></pre>
+<div class="row"><button class="primary">Salvar e pausar</button><button type="button" id="cancel">Descartar alterações</button></div></form></section>
+<div data-view="2" hidden><section><h1>WhatsApp</h1><p id="destination"></p><p id="channelDetails"></p><a id="channelLink" hidden target="_blank" rel="noopener noreferrer"></a><div class="row space"><button id="verifyChannel">Conferir canal sem enviar</button></div><p id="sendState"></p>
+<p>Na primeira conexão, deixe uma única aba do <a href="https://web.whatsapp.com/" target="_blank" rel="noopener">WhatsApp Web</a> aberta no canal com o nome indicado e o campo de publicação vazio. O robô guarda o endereço /channel/ e pode reabri-lo se a aba estiver fechada. Confira o <a href="https://www.mercadolivre.com.br/afiliados/linkbuilder" target="_blank" rel="noopener">gerador de afiliados</a> no mesmo perfil.</p>
+<div class="row"><button id="test">Testar sem enviar</button><button id="auto" class="primary">Ativar envio</button><button id="disable" class="alt">Desativar envio</button><button data-goto="1" class="alt">Editar mensagem e filtros</button></div>
+<p class="space">Para testar, desative o envio, inicie as buscas e aguarde uma oferta aprovada. A automação é experimental e pode causar restrições na conta. Há no máximo uma tentativa a cada 30 minutos.</p>
+<h2>Última operação</h2><p id="log"></p><pre id="preview"></pre></section></div>
+<div data-view="3" hidden><section><h1>Atividade</h1><h2>Leituras da rodada</h2><pre id="readouts"></pre><h2>Histórico de tentativas</h2><p>Confira a entrega no canal. Uma tentativa registrada não confirma a publicação.</p><div id="attempts"></div></section>
+<section class="space"><h2>Atualizações</h2><p>O painel é publicado pelo Netlify. A extensão e o agendamento do Windows são locais.</p></section></div></div>
+</main><script src="filters.js"></script><script src="engine.js"></script><script src="connect.js"></script><script src="painel.js"></script></html>
