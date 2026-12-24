@@ -2,7 +2,7 @@ const defaults={
  info:true,paper:true,minimum:20,maximum:300,rating:4.5,reviews:10,pages:2,
  tech:'mouse, teclado, mousepad, pen drive, headset, webcam, cabo USB, suporte para notebook, hub USB, adaptador USB',
  office:'caderno, caneta, lápis, borracha escolar, papel A4, marca-texto, estojo escolar, lapiseira, fichário, agenda',
- exclude:'',query:'',channel:'',strict:false
+ exclude:'',query:'',channel:'',strict:false,opening:'ATENÇÃO, TROPA!',operation:'OPERAÇÃO PREÇO BAIXO',closing:'Dispensados, soldados!'
 }
 const DAY=86400000
 function jobs(s){
@@ -12,6 +12,9 @@ function jobs(s){
  return [...new Set(mix.filter(Boolean))].map(term=>({term,page:1,url:'https://lista.mercadolivre.com.br/'+term.replaceAll(' ','-')}))
 }
 function validate(s){
+ for(const k of ['opening','operation','closing']){
+ if(!s[k]?.trim()||s[k].length>72||/https?:|www[.]|wa[.]me|meli[.]la|[\r\n]/i.test(s[k]))throw Error('Use frases de até 72 caracteres sem links.')
+ }
  if(!jobs(s).length||jobs(s).length>40)throw Error('Escolha de 1 a 40 buscas nos nichos ativos.')
  for(const [key,min,max] of [['minimum',1,99],['maximum',0.01,999999],['rating',1,5],['reviews',1,1000000],['pages',1,5]]){
  if(!(Number(s[key])>=min&&Number(s[key])<=max))throw Error('Confira os limites dos filtros.')

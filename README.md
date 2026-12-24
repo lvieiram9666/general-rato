@@ -2,6 +2,12 @@
 
 Extensão local do Chrome para selecionar ofertas de informática e papelaria, gerar links pelo painel de afiliados do Mercado Livre e preparar publicações no canal configurado do WhatsApp Web.
 
+## App local 2.5
+
+Clique no ícone da extensão para abrir a Visão geral. Em Buscas e filtros, ajuste a seleção, o canal e as frases da mensagem. Na aba WhatsApp, confira o envio antes de começar. Em Atividade, veja os diagnósticos e as tentativas.
+
+Se o atualizador já estiver agendado ao lado da pasta radar usada pelo Chrome, aguarde a consulta horária e reabra a extensão. A versão aparece no topo. A verificação no app lê apenas a versão local. O arquivo atualizacao.txt registra o resultado da consulta ao GitHub. O app não precisa de hospedagem externa.
+
 ## Instalação pelo ZIP do GitHub
 
 1. Extraia o ZIP inteiro em uma pasta permanente. Abra general-rato-main e localize a pasta radar que contém manifest.json e general.png.

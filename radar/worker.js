@@ -251,7 +251,7 @@ async function command(msg){
  validate(s)
  await pause('Filtros salvos. Inicie uma rodada.')
  const prior=await db.get(['channel','verified','auto'])
- await db.set({...s,auto:prior.auto!==false,verified:s.channel===prior.channel?prior.verified||'':'',pending:null,cycle:null,items:[],stats:null,next:0,time:0,preview:'',log:'Filtros salvos. O destino será conferido ao iniciar.'})
+ await db.set({...s,auto:prior.auto!==false,verified:s.channel===prior.channel?prior.verified||'':'',pending:null,cycle:null,items:[],stats:null,diagnostics:[],next:0,time:0,preview:'',log:'Filtros salvos. O destino será conferido ao iniciar.'})
  await chrome.action.setBadgeText({text:''})
  return
  }

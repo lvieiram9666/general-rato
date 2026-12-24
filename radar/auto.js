@@ -38,14 +38,14 @@ async function publish(name,path,msg,dry){
  await new Promise(r=>setTimeout(r,2000))
  return input.innerText.trim()?'Confira se a mensagem saiu.':'ok'
 }
-function message(p,link){
+function message(p,link,copy=defaults){
  const br=v=>(v/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}).replace(/\s/g,' ')
  const title=p.title.replace(/[\r\n*_~`]/g,' ').replace(/\s+/g,' ').trim()
  const t=normalizeTitle(title)
  const icon=/mouse/.test(t)?'🖱️':/teclado/.test(t)?'⌨️':/headset/.test(t)?'🎧':/webcam/.test(t)?'📷':/caneta|lapis|lapiseira|marca texto/.test(t)?'✏️':categories(title,{}).includes('Papelaria')?'📚':'💻'
- return ['🚨 *ATENÇÃO, TROPA!*','🪖 OPERAÇÃO PREÇO BAIXO',icon+' '+title,
+ return ['🚨 *'+copy.opening+'*','🪖 '+copy.operation,icon+' '+title,
  '❌ De '+br(p.old)+'\n✅ Por *'+br(p.now)+'*','🎯 Missão liberada!','🔗 '+link,
- '_Dispensados, soldados!_ 🫡','Publicidade • Posso receber comissão pela compra.'].join('\n\n')
+ '_'+copy.closing+'_ 🫡','Publicidade • Posso receber comissão pela compra.'].join('\n\n')
 }
 async function targetChannel(s){
  if(!s.channel)throw Error('Salve o nome do canal.')
@@ -84,7 +84,7 @@ async function run(dry){
  }
  const link=await execute(generator.id,generate,p.url)
  if(!link)throw Error('Link não reconhecido. Confira o gerador de afiliados.')
- const preview=message(p,link)
+ const preview=message(p,link,s)
  const current={...defaults,...await db.get([...opts,'time','active','auto','session','verified'])}
  if(current.session!==s.session||current.channel!==s.channel||!matches(p,current)||current.time!==s.time)throw Error('Configuração ou ofertas alteradas. Teste novamente.')
  if(dry){await db.set({verified:path,preview,log:'Teste sem envio concluído. Confira o produto e o link antes de ativar.'});return}
