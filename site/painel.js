@@ -80,41 +80,11 @@ async function render(init=false){
  el('attempts').append(p)
  }
 }
-async function send(msg){
- try{
- const error=await request(msg)
- if(error)throw Error(error)
- if(!dirty||msg.type==='save')el('notice').textContent=''
- return true
- }catch(e){el('notice').textContent=e.message;return false}
-}
+
 el('config').oninput=()=>{
  sample()
- if(!dirty){
  dirty=true
- request({type:'stop'}).catch(()=>{})
- el('notice').textContent='Alterações pendentes. Salve os filtros antes de reiniciar.'
- render()
- }
-}
-el('config').onsubmit=async e=>{
- e.preventDefault()
- const config={}
- for(const k of Object.keys(defaults)){
- const i=el(k)
- config[k]=i.type==='checkbox'?i.checked:i.type==='number'?i.valueAsNumber:i.value.trim()
- }
- if(await send({type:'save',config})){
- dirty=false
- view(0)
- render(true)
- }
-}
-for(const type of ['focus','resume','start','stop','test','auto','disable','verifyChannel'])el(type).onclick=async()=>{
- const {channel}=await db.get('channel')
- if(type==='auto'&&!confirm('Autorizar o envio de ofertas ao canal “'+channel+'”? A primeira tentativa pode ocorrer agora. As próximas serão automáticas.'))return
- el(type).disabled=true
- await send({type,channel})
- el(type).disabled=false
+ el('notice').textContent='Alterações pendentes. Salve os filtros antes de iniciar.'
  render()
 }
+el('config').onsubmit=e=>e.preventDefault()

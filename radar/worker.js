@@ -308,8 +308,27 @@ async function command(msg){
  }
  throw Error('Comando desconhecido.')
 }
+const webOrigin='https://general-rato.netlify.app'
+async function siteCommand(msg,sender){
+ if(sender.id!==chrome.runtime.id||sender.frameId!==0||!sender.tab||sender.origin!==webOrigin||
+ ![webOrigin+'/',webOrigin+'/index.html',webOrigin+'/index'].includes(sender.url.split(/[?#]/)[0]))throw Error('Origem não permitida.')
+ const allowed=['start','stop','auto','disable','verifyChannel','focus','resume','test','save']
+ if(!allowed.includes(msg?.type))throw Error('Comando indisponível.')
+ const {channel}=await db.get('channel')
+ if(msg.type==='save'){
+ for(const [key,value] of Object.entries(defaults)){
+ const v=msg.config?.[key]
+ if(typeof v!==typeof value||typeof v==='string'&&v.length>3000)throw Error('Confira os campos do formulário.')
+ }
+ if(!channel||msg.config.channel!==channel)throw Error('O canal de destino diverge do cadastro local.')
+ validate(msg.config)
+ }else if(['start','auto','verifyChannel','resume','test'].includes(msg.type)&&(!channel||channel!==msg.channel)){
+ throw Error('O destino mudou. Confira o canal antes de iniciar.')
+ }
+ return command({type:msg.type,channel,config:msg.type==='save'?msg.config:undefined})
+}
 chrome.runtime.onMessage.addListener((msg,sender,reply)=>{
- if(sender.url!==panel)return
- command(msg).then(()=>reply('')).catch(e=>reply(e.message))
+ const action=sender.url===panel?command(msg):siteCommand(msg,sender)
+ action.then(()=>reply('')).catch(e=>reply(e.message))
  return true
 })

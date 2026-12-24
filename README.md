@@ -2,17 +2,13 @@
 
 Extensão local do Chrome para selecionar ofertas de informática e papelaria, gerar links pelo painel de afiliados do Mercado Livre e preparar publicações no canal configurado do WhatsApp Web.
 
-## Painel conectado 2.6
+## Controle direto pelo site · 2.7
 
-Abra uma única aba do WhatsApp Web no canal Exército das Ofertas | General Rato e entre na conta de afiliado do Mercado Livre. No ícone da extensão, clique em **Abrir painel online**. Use a nova aba do [painel do Netlify](https://general-rato.netlify.app/) e mantenha a extensão aberta durante o controle remoto. O site aberto diretamente mostra as instruções de conexão e o modo manual.
+Abra [General Rato](https://general-rato.netlify.app/) no Chrome com a extensão 2.7 habilitada. Clique em **Iniciar com envio automático**. Para interromper, use **Pausar tudo**. O painel local pode ficar fechado.
 
-O painel aberto pela extensão pode consultar resultados e controlar buscas, filtros e envio. O canal só pode ser alterado localmente. O endereço é identificado na primeira conferência bem-sucedida. Use **Conferir canal sem enviar** na aba WhatsApp ou inicie com envio automático. Verifique o destino na tela. Desconectar encerra o controle online. Use **Pausar tudo** para interromper a rotina.
+Na primeira conexão, o botão **Conectar robô neste Chrome** permite selecionar a pasta radar da extensão e revisar a gravação do pacote antes de confirmar. Recarregue a extensão em chrome://extensions e atualize o site. Para uma instalação nova, use uma pasta vazia chamada radar e carregue-a sem compactação. A nova versão inclui um script do Chrome limitado ao domínio de produção. Essa mudança exige autorização na máquina local. O atualizador do Windows não concede permissões novas.
 
-## App local 2.6
-
-Clique no ícone da extensão para abrir a Visão geral. Em Buscas e filtros, ajuste a seleção, o canal e as frases da mensagem. Na aba WhatsApp, confira o envio antes de começar. Em Atividade, veja os diagnósticos e as tentativas.
-
-Se o atualizador já estiver agendado ao lado da pasta radar usada pelo Chrome, aguarde a consulta horária e reabra a extensão. A versão aparece no topo. A verificação no app lê apenas a versão local. O arquivo atualizacao.txt registra o resultado da consulta ao GitHub. O app não precisa de hospedagem externa.
+Use a mesma sessão do Chrome para o site, o Mercado Livre e o WhatsApp Web. Abra o canal Exército das Ofertas | General Rato antes da primeira rodada. O site mostra o endereço identificado. O conector valida a origem dos comandos e restringe as alterações do canal ao painel local.
 
 ## Instalação pelo ZIP do GitHub
 

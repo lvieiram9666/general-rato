@@ -14,7 +14,7 @@ func TestUpgrade(t *testing.T) {
 	root := t.TempDir()
 	dir := filepath.Join(root, "radar")
 	os.Mkdir(dir, 0700)
-	pkg := Package{"2.7", map[string]string{}, map[string]string{}}
+	pkg := Package{"2.8", map[string]string{}, map[string]string{}}
 	for _, f := range files {
 		b, e := os.ReadFile("../radar/" + f)
 		if e != nil {
@@ -23,7 +23,7 @@ func TestUpgrade(t *testing.T) {
 		os.WriteFile(filepath.Join(dir, f), b, 0600)
 		pkg.Files[f] = string(b)
 	}
-	pkg.Files["manifest.json"] = strings.Replace(pkg.Files["manifest.json"], "2.6", "2.7", 1)
+	pkg.Files["manifest.json"] = strings.Replace(pkg.Files["manifest.json"], "2.7", "2.8", 1)
 	payload := func() []byte {
 		for _, f := range files {
 			pkg.Hashes[f] = fmt.Sprintf("%x", sha256.Sum256([]byte(pkg.Files[f])))
@@ -35,7 +35,7 @@ func TestUpgrade(t *testing.T) {
 	if _, e := update(root, raw); e != nil {
 		t.Fatal(e)
 	}
-	if _, e := os.Stat(filepath.Join(root, "backup", "2.6", "manifest.json")); e != nil {
+	if _, e := os.Stat(filepath.Join(root, "backup", "2.7", "manifest.json")); e != nil {
 		t.Fatal(e)
 	}
 	if m, e := update(root, raw); e != nil || !strings.Contains(m, "mantida") {

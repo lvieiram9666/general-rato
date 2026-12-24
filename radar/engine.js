@@ -63,3 +63,69 @@ function ranked(rows,s,history,sent,now){
 function detailOK(p,d,s){
  return d&&d.id===p.id&&p.now===d.now&&d.old===p.old&&d.reputation&&d.seller&&(!p.seller||p.seller===d.seller)&&eligible({...p,...d},s)
 }
+
+
+// Executado no mundo isolado do Chrome, somente no painel de produção.
+if(typeof document!=='undefined' && location.origin==='https://general-rato.netlify.app' &&
+ window.top===window && ['/', '/index.html','/index'].includes(location.pathname) && globalThis.chrome?.runtime?.id){
+ const emit=data=>window.postMessage({source:'gr-local-27',...data},location.origin)
+ const fields=['diagnostics','pending','active','auto','stats','status','time','verified','next','items','attempts','log','preview','sent',...Object.keys(defaults)]
+ let reading=0
+ async function refreshRobot(){
+ const seq=++reading
+ try{
+ const state=await chrome.storage.local.get(fields)
+ if(seq!==reading)return
+ if(state.pending)state.pending={reason:state.pending.reason,signal:state.pending.signal}
+ if(state.auto===undefined)state.auto=true
+ emit({event:'state',state,version:chrome.runtime.getManifest().version})
+ }catch{emit({event:'lost'})}
+ }
+ const controlIds=['start','stop','auto','disable','verifyChannel','focus','resume','test']
+ let editing=false
+ async function dispatch(msg){
+ try{
+ const error=await chrome.runtime.sendMessage(msg)
+ if(error)throw Error(error)
+ if(msg.type==='save')editing=false
+ emit({event:'reply',type:msg.type,error:''})
+ }catch(e){emit({event:'reply',type:msg.type,error:e.message})}
+ await refreshRobot()
+ }
+ window.addEventListener('click',e=>{
+ if(!e.isTrusted||!document.hasFocus())return
+ const button=e.target.closest('button')
+ if(!button||button.disabled)return
+ const type=button.id
+ if(type==='cancel'){editing=false;return}
+ if(!controlIds.includes(type))return
+ const channel=document.getElementById('dest')?.textContent
+ if(type==='auto'&&!confirm('Ativar as publicações automáticas no canal “'+channel+'”?'))return
+ dispatch({type,channel})
+ },true)
+ window.addEventListener('input',e=>{
+ if(e.isTrusted&&e.target.closest('#config')&&!editing){
+ editing=true
+ dispatch({type:'stop'})
+ }
+ },true)
+ window.addEventListener('submit',e=>{
+ if(e.target.id!=='config')return
+ e.preventDefault()
+ if(!e.isTrusted||!navigator.userActivation.isActive)return
+ const config={}
+ for(const k of Object.keys(defaults)){
+ const i=e.target.elements.namedItem(k)
+ if(!i)return
+ config[k]=i.type==='checkbox'?i.checked:i.type==='number'?i.valueAsNumber:i.value.trim()
+ }
+ dispatch({type:'save',config})
+ },true)
+ chrome.storage.onChanged.addListener((changes,area)=>{
+ if(area==='local'&&fields.some(k=>k in changes))refreshRobot()
+ })
+ window.addEventListener('pageshow',refreshRobot)
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshRobot()})
+ setInterval(()=>{if(!document.hidden)refreshRobot()},12000)
+ refreshRobot()
+}
