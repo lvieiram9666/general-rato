@@ -36,7 +36,13 @@ input,textarea{display:block;width:100%;margin:5px 0 14px;color:#19392c}input[ty
 <section class="hero"><div class="radar"></div><small>RADAR DE OFERTAS · NUVEM</small><h1 id="state">Consultando o servidor…</h1>
 <p id="targetLine">Canal · Exército das Ofertas | General Rato</p><p id="status" role="status"></p>
 <div class="row"><button class="primary" id="runCloud" disabled>Iniciar robô</button><button class="alt" id="pauseCloud" disabled>Pausar</button><button id="sync">Atualizar status</button></div></section>
-<p class="space">Uma busca a cada 15 minutos no servidor. Pode fechar o navegador. A publicação no WhatsApp é manual.</p>
+<p class="space">Com o robô ativo, o servidor busca a cada 15 minutos mesmo com o navegador fechado. O envio ao WhatsApp é manual.</p>
+<section><h2>Filtrar resultados copiados</h2>
+<p>Escolha uma busca e abra o Mercado Livre. Na página de resultados, pressione <b>Ctrl+A</b> e <b>Ctrl+C</b>. Volte e cole no campo abaixo. Funciona mesmo com a busca automática pausada.</p>
+<div class="row"><select id="searchTerm" aria-label="Termo de busca" style="font:inherit;padding:10px;border-radius:10px;max-width:100%"></select><a id="openResults" target="_blank" rel="noopener noreferrer">Abrir busca no Mercado Livre ↗</a></div>
+<textarea id="pasteResults" aria-label="Colar resultados" placeholder="Clique aqui e pressione Ctrl+V" style="min-height:65px" ></textarea>
+<p id="batchStatus" role="status">A análise fica nesta aba. Confira preço e reputação do vendedor antes de publicar.</p><div id="batchList"></div>
+<button id="clearBatch" class="alt" hidden>Limpar resultados</button></section>
 <div class="grid metrics"><section><div class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM3 8h18M7 13h3m-3 4h7"/></svg>Páginas visitadas</div><b id="pagesDone">0</b></section><section><div class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h9l10 10-9 9L3 12z M8 7v1"/></svg>Preços lidos</div><b id="read">0</b></section><section><div class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M7 10l2 2 4-4"/></svg>Anúncios conferidos</div><b id="checked">0</b></section><section><div class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l6 6L21 5"/></svg>Ofertas aprovadas</div><b id="good">0</b></section></div><p id="timing"></p>
 <div class="columns"><section><h2>Ofertas das últimas 24 horas</h2><p id="summary"></p><div id="offers"></div><button class="alt" data-goto="3">Ver atividade →</button></section>
 <section><h2>Canal do WhatsApp</h2><span id="mode" class="pill"></span><p id="dest"></p><p id="bound"></p><p id="brief"></p><button data-goto="2">Preparar mensagem →</button></section></div>
@@ -66,4 +72,4 @@ input,textarea{display:block;width:100%;margin:5px 0 14px;color:#19392c}input[ty
 <label>Link curto do afiliado<input id="affiliate" placeholder="https://meli.la/…"></label>
 <pre id="preview"></pre><button id="copyMessage" disabled>Copiar mensagem</button><p id="copied"></p></div></section>
 <section data-view="3" hidden><h1>Atividade do servidor</h1><p>Últimos 40 registros · horário de Brasília</p><div id="activity"></div></section>
-</main><script src="filters.js"></script><script src="engine.js"></script><script src="cloud.js"></script></html>
+</main><script src="filters.js"></script><script src="engine.js"></script><script src="market.js"></script><script src="cloud.js"></script></html>
